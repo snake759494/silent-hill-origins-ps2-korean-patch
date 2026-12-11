@@ -1,0 +1,21 @@
+{
+ "version": "v1.1",
+ "date": "2026-12-11",
+ "game": "Silent Hill Origins (USA) / SLUS-21731 / PS2",
+ "assets": [
+  "Silent_Hill_Origins_KO_v1.1.xdelta"
+ ],
+ "xdelta_options": "xdelta3 -e -0 (no compression)",
+ "source_size": 3074785280,
+ "source_md5": "bf0d8835d0543308b0f7bcf9a355697d",
+ "source_sha1": "4458f1c0c599745967dd341433a17b6bb32cbf69",
+ "source_sha256": "b5f738336fc637a6742419c7183951f6ebb5e852b6a47126002decb18fbecff6",
+ "output_size": 3074785280,
+ "output_md5": "57aefe943069affd6f979a1b3a068086",
+ "output_sha1": "cd6db12740dc62666bb0b9002f563ff6e009f118",
+ "output_sha256": "0d187043e38cdc7975f2ad9140c9137105a4290a48922128a9025783a8fb059b",
+ "patch_size": 43081937,
+ "patch_md5": "582440b415b5836b29a106eb5fa40122",
+ "patch_sha1": "bd7cc490f775d6b8ae6e9911b24bb1e50f16064d",
+ "patch_sha256": "b98b907587b0e6aaba840849b27f958e54d7eccd1d48bdac54383f00a3771271"
+}
