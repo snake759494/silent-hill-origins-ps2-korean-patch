@@ -6,7 +6,7 @@
 $env:PYTHONUTF8=1
 python tools/movko.py         # 바뀌는 동영상 GOP만 재인코딩해 work/movie/enc 에 저장
 python tools/build.py         # 글꼴·문자열·그림·문서·동영상을 넣어 (Korean).iso 생성
-xdelta3 -e -0 -S none -f -s 'Silent Hill Origins (USA) (En,Fr,De,Es,It).iso' 'Silent Hill Origins (Korean).iso' Silent_Hill_Origins_KO_v1.1.xdelta
+xdelta3 -e -0 -S none -f -s 'Silent Hill Origins (USA) (En,Fr,De,Es,It).iso' 'Silent Hill Origins (Korean).iso' Silent_Hill_Origins_KO_v1.2.xdelta
 ```
 
 - `trans/ko_*.txt`: 문자열 번호<TAB>번역문. 영어 원문은 넣지 않았습니다(`work/eng.txt`는 빌드 때 ISO에서 추출).

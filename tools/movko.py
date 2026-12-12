@@ -230,11 +230,38 @@ def split_gops(es):
     return [(s, st[k + 1] if k + 1 < len(st) else end) for k, s in enumerate(st)]
 
 
-def encode(frames, q, inter, maxrate):
+def units(es):
+    """그림 단위 끝 위치(다음 그림 앞 헤더 시작) 목록"""
+    ps = []; i = 0
+    while (i := es.find(b'\0\0\1\x00', i)) >= 0: ps.append(i); i += 4
+    cut = []
+    for k in range(1, len(ps)):
+        a, b = ps[k - 1], ps[k]
+        h = [x for x in (es.find(b'\0\0\1\xb3', a, b), es.find(b'\0\0\1\xb8', a, b)) if x >= 0]
+        cut.append(min(h) if h else b)
+    return ps, cut + [len(es)]
+
+
+def spread(enc, orig, budget):
+    """0 패딩을 한 곳에 몰지 않고 그림마다 원본 크기에 맞춰 나눠 넣음 (PS2 디코더 버퍼 초과 방지)"""
+    pad = budget - len(enc)
+    pe, ce = units(enc); po, co = units(orig); assert len(pe) == len(po)
+    es_ = [ce[k] - (ce[k - 1] if k else 0) for k in range(len(ce))]
+    os_ = [co[k] - (co[k - 1] if k else 0) for k in range(len(co))]
+    need = [max(0, o - e) for e, o in zip(es_, os_)]; tot = sum(need)
+    add = [n * pad // tot for n in need] if tot >= pad else [n + (pad - tot) // len(need) for n in need]
+    add[-1] += pad - sum(add)
+    out = bytearray(); prev = 0
+    for k, c in enumerate(ce): out += enc[prev:c] + b'\0' * add[k]; prev = c
+    assert len(out) == budget
+    return bytes(out)
+
+
+def encode(frames, q, inter, maxrate, dc=9):
     cmd = [FFMPEG, '-hide_banner', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
            '-s', '%dx%d' % (W, H), '-r', '30000/1001', '-i', '-',
            '-c:v', 'mpeg2video', '-pix_fmt', 'yuv420p', '-qscale:v', str(q), '-qmin', '1', '-qmax', '28',
-           '-g', '15', '-bf', '2', '-sc_threshold', '1000000000', '-intra_vlc', '1', '-non_linear_quant', '1', '-dc', '10',
+           '-g', '15', '-bf', '2', '-sc_threshold', '1000000000', '-intra_vlc', '1', '-non_linear_quant', '1', '-dc', str(dc),
            '-maxrate', str(maxrate), '-bufsize', '1835008', '-seq_disp_ext', 'never']
     cmd += ['-flags', '+cgop+ildct+ilme', '-vf', 'setfield=bff', '-alternate_scan', '1'] if inter else ['-flags', '+cgop']
     cmd += ['-f', 'mpeg2video', '-']
@@ -263,6 +290,7 @@ def process(name):
         else: g += 1
     h = es[es.find(b'\0\0\1\xb3'):][:12]
     maxrate = ((h[8] << 10) | (h[9] << 2) | (h[10] >> 6)) * 400
+    import re; pi = re.search(b'\x00\x00\x01\xb5[\x80-\x8f]', es).start(); dc = 8 + ((es[pi + 6] >> 2) & 3)
     xi = es.find(b'\0\0\1\xb5'); inter = not ((es[xi + 5] >> 3) & 1)
     # 필요한 프레임만 디코드
     keep = np.zeros(total, bool)
@@ -306,11 +334,11 @@ def process(name):
             seg = frames[first[sa] - i0:first[sb + 1] - i0]
             budget = gops[sb][1] - gops[sa][0]
             for q in Q_STEPS:
-                enc = encode(seg, q, inter, maxrate)
+                enc = encode(seg, q, inter, maxrate, dc)
                 if len(enc) <= budget: break
             assert len(enc) <= budget, (name, sa, sb, len(enc), budget)
             assert enc.count(b'\x00\x00\x01\x00') == len(seg)
-            out += enc + b'\0' * (budget - len(enc)); prev = gops[sb][1]; log.append((sa, sb, q))
+            out += spread(enc, es[gops[sa][0]:gops[sb][1]], budget); prev = gops[sb][1]; log.append((sa, sb, q))
         os.makedirs(PV, exist_ok=True)
         idx = [k for k, cc in enumerate(changed) if cc]
         for k in idx[::max(1, len(idx) // 5)][:5]:

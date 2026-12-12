@@ -1,10 +1,10 @@
 # 사일런트 힐 오리진 PS2 한글패치
 
-PS2 북미판 **Silent Hill Origins (SLUS-21731)**용 비공식 한국어 패치입니다. 메뉴·대사 자막·아이템 설명·메모 본문을 한국어로 바꿨고, **문서 그림 52장**의 영어 손글씨·인쇄 글자와 로딩 화면·도움말 그림, 경고·오프닝 동영상의 글자까지 한글로 다시 그렸습니다. 현재 배포판은 **v1.1 (2026-12-11)**입니다.
+PS2 북미판 **Silent Hill Origins (SLUS-21731)**용 비공식 한국어 패치입니다. 메뉴·대사 자막·아이템 설명·메모 본문을 한국어로 바꿨고, **문서 그림 52장**의 영어 손글씨·인쇄 글자와 로딩 화면·도움말 그림, 경고·오프닝 동영상의 글자까지 한글로 다시 그렸습니다. 현재 배포판은 **v1.2 (2026-12-12)**입니다.
 
 [패치 다운로드](https://github.com/snake759494/silent-hill-origins-ps2-korean-patch/releases/latest) · [기술 설명](docs/TECHNICAL.md) · [재빌드](docs/BUILD.md) · [변경 기록](CHANGELOG.md) · [권리 안내](RIGHTS.md)
 
-릴리즈 첨부 파일은 한글패치 **Silent_Hill_Origins_KO_v1.1.xdelta** 하나입니다. 원본 및 완성 ISO, 추출한 게임 파일, 글꼴 파일, 외부 실행 파일은 포함하지 않습니다.
+릴리즈 첨부 파일은 한글패치 **Silent_Hill_Origins_KO_v1.2.xdelta** 하나입니다. 원본 및 완성 ISO, 추출한 게임 파일, 글꼴 파일, 외부 실행 파일은 포함하지 않습니다.
 
 ![타이틀](docs/images/01_title.jpg)
 
@@ -20,29 +20,29 @@ PS2 북미판 **Silent Hill Origins (SLUS-21731)**용 비공식 한국어 패치
 | 원본 크기 | 3,074,785,280 바이트 |
 | 원본 MD5 | `bf0d8835d0543308b0f7bcf9a355697d` |
 | 원본 SHA-256 | `b5f738336fc637a6742419c7183951f6ebb5e852b6a47126002decb18fbecff6` |
-| xdelta SHA-256 | `b98b907587b0e6aaba840849b27f958e54d7eccd1d48bdac54383f00a3771271` |
+| xdelta SHA-256 | `493497e6c222e1f79fd7ecd6a92b3f289e7566f8342e5b1a7ac0c98a05485c95` |
 | 완성 ISO 크기 | 3,074,785,280 바이트 |
-| 완성 ISO MD5 | `57aefe943069affd6f979a1b3a068086` |
-| 완성 ISO SHA-256 | `0d187043e38cdc7975f2ad9140c9137105a4290a48922128a9025783a8fb059b` |
+| 완성 ISO MD5 | `bef6987429f2de09bb26b7e6463aa04a` |
+| 완성 ISO SHA-256 | `617bf103a45c7b9dc6b9af11e2015dffe8bb23cd94525fd6c76c47c3893bb574` |
 
 원본 게임 파일은 사용자가 별도로 준비해야 합니다. 다른 패치가 적용된 ISO 에 덧씌우지 말고 항상 위 원본에 적용하세요. CHD·CSO 는 ISO 로 바꾼 뒤 적용해야 합니다.
 
 ## 패치 적용 방법
 
-1. 릴리즈에서 `Silent_Hill_Origins_KO_v1.1.xdelta`를 받습니다.
+1. 릴리즈에서 `Silent_Hill_Origins_KO_v1.2.xdelta`를 받습니다.
 2. xdeltaUI 의 **Apply Patch** 탭에서 **Patch** 에 xdelta 파일, **Source File** 에 원본 ISO, **Output File** 에 새 파일명(예: `Silent Hill Origins (Korean).iso`)을 지정하고 **Patch** 를 누릅니다.
 3. 결과 ISO 의 해시를 위 표와 비교합니다.
 
 명령줄에서는 다음과 같이 적용합니다.
 
 ```powershell
-.\xdelta3.exe -d -s '.\Silent Hill Origins (USA) (En,Fr,De,Es,It).iso' '.\Silent_Hill_Origins_KO_v1.1.xdelta' '.\Silent Hill Origins (Korean).iso'
+.\xdelta3.exe -d -s '.\Silent Hill Origins (USA) (En,Fr,De,Es,It).iso' '.\Silent_Hill_Origins_KO_v1.2.xdelta' '.\Silent Hill Origins (Korean).iso'
 ```
 
 원본·패치·결과 해시를 자동 검사하는 도구도 있습니다(Python 3 필요).
 
 ```powershell
-python tools/apply_release.py --xdelta '.\xdelta3.exe' --source '.\Silent Hill Origins (USA) (En,Fr,De,Es,It).iso' --patch '.\Silent_Hill_Origins_KO_v1.1.xdelta' --output '.\Silent Hill Origins (Korean).iso'
+python tools/apply_release.py --xdelta '.\xdelta3.exe' --source '.\Silent Hill Origins (USA) (En,Fr,De,Es,It).iso' --patch '.\Silent_Hill_Origins_KO_v1.2.xdelta' --output '.\Silent Hill Origins (Korean).iso'
 ```
 
 언어 선택 화면에서 어느 깃발을 골라도 한국어로 나옵니다. 원본판의 세이브 스테이트는 불러오지 마세요. 메모리 카드 세이브는 북미판과 같은 형식입니다.
