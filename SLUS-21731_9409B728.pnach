@@ -1,0 +1,8 @@
+gametitle=Silent Hill Origins (Korean) (SLUS-21731)
+
+[Widescreen 16:9]
+gsaspectratio=16:9
+author=nemesis2000
+description=Widescreen fix (select 16:9 in game)
+patch=1,EE,001da9b4,word,3c013fe3
+patch=1,EE,001da9b8,word,34218e39

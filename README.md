@@ -4,7 +4,7 @@ PS2 북미판 **Silent Hill Origins (SLUS-21731)**용 비공식 한국어 패치
 
 [패치 다운로드](https://github.com/snake759494/silent-hill-origins-ps2-korean-patch/releases/latest) · [기술 설명](docs/TECHNICAL.md) · [재빌드](docs/BUILD.md) · [변경 기록](CHANGELOG.md) · [권리 안내](RIGHTS.md)
 
-릴리즈 첨부 파일은 한글패치 **Silent_Hill_Origins_KO_v1.2.xdelta** 하나입니다. 원본 및 완성 ISO, 추출한 게임 파일, 글꼴 파일, 외부 실행 파일은 포함하지 않습니다.
+릴리즈 첨부 파일은 한글패치 **Silent_Hill_Origins_KO_v1.2.xdelta**와 PCSX2용 와이드 패치 **SLUS-21731_9409B728.pnach**(선택)입니다. 원본 및 완성 ISO, 추출한 게임 파일, 글꼴 파일, 외부 실행 파일은 포함하지 않습니다.
 
 ![타이틀](docs/images/01_title.jpg)
 
@@ -46,6 +46,18 @@ python tools/apply_release.py --xdelta '.\xdelta3.exe' --source '.\Silent Hill O
 ```
 
 언어 선택 화면에서 어느 깃발을 골라도 한국어로 나옵니다. 원본판의 세이브 스테이트는 불러오지 마세요. 메모리 카드 세이브는 북미판과 같은 형식입니다.
+
+## 와이드(16:9) 패치 (선택, PCSX2용)
+
+게임 안에도 16:9 설정이 있지만, 화면이 확대되면서 4:3보다 보이는 범위가 좁아집니다. 이 패치를 함께 쓰면 16:9 화면이 양옆과 위아래로 더 넓게 보입니다.
+
+1. 릴리즈에서 `SLUS-21731_9409B728.pnach`를 받아 PCSX2의 `patches` 폴더에 넣습니다. 파일 이름은 바꾸지 마세요.
+2. PCSX2 게임 목록에서 게임을 오른쪽 클릭 → 속성 → 패치에서 **Widescreen 16:9**를 켭니다.
+3. 게임을 시작해 언어를 고른 뒤 화면 비율에서 **16:9**를 고릅니다.
+
+v1.2 완성 ISO 전용입니다. 패치 원작은 PCSX2 패치 모음에 실린 nemesis2000의 북미판용 패치이고, 한글판에서 인식되도록 파일 이름(CRC)을 맞췄습니다.
+
+![와이드 비교](docs/images/15_widescreen.jpg)
 
 ## 작업 내용과 범위
 

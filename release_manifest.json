@@ -3,7 +3,8 @@
  "date": "2026-12-12",
  "game": "Silent Hill Origins (USA) / SLUS-21731 / PS2",
  "assets": [
-  "Silent_Hill_Origins_KO_v1.2.xdelta"
+  "Silent_Hill_Origins_KO_v1.2.xdelta",
+  "SLUS-21731_9409B728.pnach"
  ],
  "xdelta_options": "xdelta3 -e -0 (no compression)",
  "source_size": 3074785280,
